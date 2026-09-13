@@ -1,6 +1,6 @@
 import { useState } from "react";
 import user_info from "../../data/user_info.js";
-import { FiCode, FiCpu, FiLayout, FiDatabase, FiCheckSquare } from "react-icons/fi";
+import { FiCode, FiCpu, FiLayout, FiDatabase, FiServer, FiCheckSquare, FiTool } from "react-icons/fi";
 
 function SkillsSection() {
   const [activeTab, setActiveTab] = useState(0);
@@ -9,14 +9,20 @@ function SkillsSection() {
     switch (name) {
       case "Core Development":
         return <FiCode className="text-cyan-500 text-lg" />;
-      case "System Architecture":
-        return <FiCpu className="text-indigo-400 text-lg" />;
       case "Frontend Engineering":
         return <FiLayout className="text-purple-400 text-lg" />;
-      case "Data & Messaging":
+      case "System Architecture":
+        return <FiCpu className="text-indigo-400 text-lg" />;
+      case "Data & Databases":
         return <FiDatabase className="text-amber-400 text-lg" />;
+      case "DevOps & Engineering":
+        return <FiServer className="text-emerald-400 text-lg" />;
+      case "Testing & Quality":
+        return <FiCheckSquare className="text-rose-400 text-lg" />;
+      case "Project & Development Tools":
+        return <FiTool className="text-blue-400 text-lg" />;
       default:
-        return <FiCheckSquare className="text-emerald-400 text-lg" />;
+        return <FiCheckSquare className="text-cyan-400 text-lg" />;
     }
   };
 
@@ -32,12 +38,12 @@ function SkillsSection() {
             Skillsets & Core Stack
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Categorized proficiency across languages, backend microservices, real-time messaging, and modern frontend tools.
+            Categorized proficiency across languages, backend microservices, databases, DevOps, and modern frontend tools.
           </p>
         </div>
 
         {/* Category Tabs */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-10">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 mb-10">
           {user_info.skillCategories.map((cat, idx) => (
             <button
               key={idx}

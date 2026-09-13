@@ -13,8 +13,6 @@ import SkillsSection from "../components/sections/SkillsSection.jsx";
 import AchievementsSection from "../components/sections/AchievementsSection.jsx";
 import ContactSection from "../components/sections/ContactSection.jsx";
 
-import AIAssistantModal from "../components/ui/AIAssistantModal.jsx";
-
 function Homepage() {
   const { theme, switchTheme } = useContext(AppContext);
 
@@ -39,9 +37,6 @@ function Homepage() {
 
       {/* Footer */}
       <Footer />
-
-      {/* AI Bot Recruiter Widget */}
-      <AIAssistantModal />
     </div>
   );
 }
