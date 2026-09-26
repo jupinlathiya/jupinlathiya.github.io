@@ -88,13 +88,13 @@ const projects = [
   {
     id:          "ankpal-cloud-erp",
     title:       "Ankpal Cloud ERP",
-    category:    "Cloud ERP",
+    category:    "Full-Stack",
     featured:    true,
     description:
       "Enterprise-grade cloud ERP platform engineered with Vue.js, NestJS, and PostgreSQL, " +
       "focusing on system requirement analysis, feature design, and high-performance accounting " +
       "& inventory modules.",
-    technologies: ["Vue.js", "NestJS", "PostgreSQL", "Feature Design", "System Requirement", "TypeScript", "Redis"],
+    technologies: ["Cloud ERP", "Vue.js", "NestJS", "PostgreSQL", "Feature Design", "System Requirement", "TypeScript", "Redis"],
     highlights: [
       "Architected modular backend microservices using NestJS and PostgreSQL to handle " +
         "multi-tenant financial transactions, inventory synchronization, and automated enterprise workflows.",
@@ -109,12 +109,12 @@ const projects = [
   {
     id:          "evitalrx",
     title:       "eVitalRx – Cloud Pharmacy ERP",
-    category:    "Microservices & Backend",
+    category:    "Full-Stack",
     featured:    true,
     description:
       "Engineered a decoupled, high-performance cloud pharmacy ERP system supporting multi-tenant " +
       "operations, automated inventory synchronization, and high-volume notifications.",
-    technologies: ["Node.js", "TypeScript", "Microservices", "PostgreSQL", "BullMQ", "Redis"],
+    technologies: ["Cloud Pharmacy ERP", "Node.js", "TypeScript", "Microservices", "PostgreSQL", "BullMQ", "Redis"],
     highlights: [
       "Engineered a decoupled Notification Microservice utilizing event-driven patterns and message " +
         "brokers to handle high-volume Email/SMS/Push events with built-in retry logic.",
@@ -129,7 +129,7 @@ const projects = [
   {
     id:          "somnoware",
     title:       "Somnoware Healthcare Platform",
-    category:    "Full-Stack Healthcare",
+    category:    "Full-Stack",
     featured:    true,
     description:
       "Developed healthcare integration layers to ingest medical device telemetry and automate " +
@@ -253,7 +253,7 @@ const projects = [
   {
     id:          "hospital-management",
     title:       "Hospital Management Software",
-    category:    "Full-Stack Healthcare",
+    category:    "Full-Stack",
     featured:    true,
     description:
       "Full-stack healthcare management system engineered with Node.js, Express.js, and MongoDB to " +

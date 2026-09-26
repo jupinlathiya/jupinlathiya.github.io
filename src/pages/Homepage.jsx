@@ -17,15 +17,16 @@ function Homepage() {
   const { theme, switchTheme } = useContext(AppContext);
 
   return (
-    <div className="relative min-h-screen bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 transition-colors duration-300 font-sans selection:bg-cyan-500/20 selection:text-cyan-400">
-      {/* Three.js Interactive Particle & Constellation Canvas */}
+    <div className="relative min-h-screen bg-[#f3f6fc] dark:bg-[#05060d] text-slate-900 dark:text-slate-100 transition-colors duration-300 font-sans selection:bg-cyan-400/20 selection:text-cyan-700 dark:selection:text-cyan-200">
+      <div className="aurora-field">
+        <div className="aurora-orb" />
+      </div>
+      <div className="noise-overlay" />
       <ThreeBackground theme={theme} />
 
-      {/* Sticky Top Glass Navbar */}
       <Navbar switchTheme={switchTheme} theme={theme} />
 
-      {/* Main Page Content Container */}
-      <main className="relative z-10 space-y-8">
+      <main className="relative z-10">
         <Hero />
         <About />
         <ExperienceSection />
@@ -35,7 +36,6 @@ function Homepage() {
         <ContactSection />
       </main>
 
-      {/* Footer */}
       <Footer />
     </div>
   );

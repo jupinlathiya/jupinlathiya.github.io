@@ -19,46 +19,43 @@ function ProjectModal({ project, onClose }) {
   return createPortal(
     <div
       onClick={onClose}
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-slate-950/75 backdrop-blur-md"
     >
       <div
-        className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto no-scrollbar rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-2xl shadow-cyan-500/20 animate-in zoom-in-95 duration-200"
+        className="relative w-full max-w-2xl max-h-[92vh] sm:max-h-[85vh] overflow-y-auto no-scrollbar rounded-t-3xl sm:rounded-3xl bg-white/95 dark:bg-[#0a0e1c]/95 border border-white/50 dark:border-white/10 p-5 sm:p-8 shadow-2xl shadow-cyan-500/10"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
+          className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
           aria-label="Close modal"
         >
           <FiX className="text-xl" />
         </button>
 
-        {/* Modal Header */}
         <div className="flex items-center gap-2 mb-3">
-          <span className="text-xs font-mono font-medium px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+          <span className="chip">
             {project.category}
           </span>
         </div>
 
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3 pr-8">
+        <h2 className="font-display text-2xl font-semibold text-slate-900 dark:text-white mb-3 pr-8 tracking-tight">
           {project.title}
         </h2>
 
-        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+        <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
           {project.description}
         </p>
 
-        {/* Key Architectural Highlights */}
         {project.highlights && (
-          <div className="mb-6 space-y-3 bg-slate-50 dark:bg-slate-950/60 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80">
-            <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
-              <FiLayers className="text-cyan-500" /> Key Architectural Highlights
+          <div className="mb-6 space-y-3 bg-slate-50/80 dark:bg-white/5 p-4 sm:p-5 rounded-2xl border border-slate-200/70 dark:border-white/10">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
+              <FiLayers className="text-cyan-400" /> Highlights
             </h4>
             <ul className="space-y-2.5">
               {project.highlights.map((highlight, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300">
-                  <FiCheckCircle className="text-cyan-500 text-sm shrink-0 mt-0.5" />
+                <li key={idx} className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300">
+                  <FiCheckCircle className="text-cyan-400 text-sm shrink-0 mt-0.5" />
                   <span className="leading-relaxed">{highlight}</span>
                 </li>
               ))}
@@ -66,16 +63,15 @@ function ProjectModal({ project, onClose }) {
           </div>
         )}
 
-        {/* Technologies Used */}
         <div className="mb-8">
-          <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
-            Technologies & Frameworks
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+            Technologies
           </h4>
           <div className="flex flex-wrap gap-2">
             {project.technologies.map((tech, idx) => (
               <span
                 key={idx}
-                className="text-xs font-mono px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
+                className="chip"
               >
                 {tech}
               </span>
@@ -83,17 +79,16 @@ function ProjectModal({ project, onClose }) {
           </div>
         </div>
 
-        {/* Modal Actions */}
-        <div className="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-slate-200/70 dark:border-white/10">
           {project.github && project.github !== "#" && (
             <a
               href={project.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
+              className="btn-ghost inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-full text-slate-700 dark:text-slate-200"
             >
               <FiGithub className="text-base" />
-              <span>View Source Code</span>
+              <span>View source</span>
             </a>
           )}
           {project.link && project.link !== "#" && (
@@ -101,17 +96,17 @@ function ProjectModal({ project, onClose }) {
               href={project.link}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-xl bg-cyan-500 text-white hover:bg-cyan-600 transition-all shadow-md shadow-cyan-500/20 font-sans"
+              className="btn-primary inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-full"
             >
               <FiExternalLink className="text-base" />
-              <span>Visit Live Website</span>
+              <span>Visit site</span>
             </a>
           )}
           <button
             onClick={onClose}
-            className="px-5 py-2.5 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
+            className="px-4 py-2 text-sm font-medium rounded-full text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
           >
-            Close Details
+            Close
           </button>
         </div>
       </div>

@@ -11,49 +11,44 @@ function ThreeHeroGlobe() {
     const width = container.clientWidth || 320;
     const height = container.clientHeight || 320;
 
-    // 1. Scene & Camera
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
     camera.position.z = 6;
 
-    // 2. Renderer
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.appendChild(renderer.domElement);
 
-    // 3. Outer Wireframe Icosahedron (Neural AI Globe)
     const isDark = document.documentElement.classList.contains("dark");
 
     const outerGeo = new THREE.IcosahedronGeometry(2.2, 2);
     const outerMat = new THREE.MeshBasicMaterial({
-      color: isDark ? 0x00f2fe : 0x0284c7,
+      color: isDark ? 0x22d3ee : 0x0284c7,
       wireframe: true,
       transparent: true,
-      opacity: isDark ? 0.35 : 0.25,
+      opacity: isDark ? 0.42 : 0.32,
     });
     const outerMesh = new THREE.Mesh(outerGeo, outerMat);
     scene.add(outerMesh);
 
-    // 4. Inner Glowing Geometric Core
     const innerGeo = new THREE.IcosahedronGeometry(1.4, 1);
     const innerMat = new THREE.MeshStandardMaterial({
-      color: isDark ? 0x7928ca : 0x4f46e5,
-      emissive: isDark ? 0x3b82f6 : 0x2563eb,
-      emissiveIntensity: 0.6,
-      roughness: 0.3,
-      metalness: 0.8,
+      color: isDark ? 0x8b5cf6 : 0x4f46e5,
+      emissive: isDark ? 0x22d3ee : 0x2563eb,
+      emissiveIntensity: 0.55,
+      roughness: 0.25,
+      metalness: 0.75,
       wireframe: true,
     });
     const innerMesh = new THREE.Mesh(innerGeo, innerMat);
     scene.add(innerMesh);
 
-    // 5. Orbiting Floating Data Nodes (Particles around sphere)
     const ringGroup = new THREE.Group();
-    const nodeCount = 24;
-    const nodeGeo = new THREE.SphereGeometry(0.06, 8, 8);
+    const nodeCount = 22;
+    const nodeGeo = new THREE.SphereGeometry(0.055, 8, 8);
     const nodeMat = new THREE.MeshBasicMaterial({
-      color: 0x00f2fe,
+      color: isDark ? 0x67e8f9 : 0x0891b2,
     });
 
     for (let i = 0; i < nodeCount; i++) {
@@ -69,15 +64,13 @@ function ThreeHeroGlobe() {
     }
     scene.add(ringGroup);
 
-    // 6. Lighting
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
     scene.add(ambientLight);
 
-    const pointLight = new THREE.PointLight(0x00f2fe, 3, 50);
+    const pointLight = new THREE.PointLight(0x22d3ee, 2.4, 50);
     pointLight.position.set(5, 5, 5);
     scene.add(pointLight);
 
-    // 7. Mouse Tilt Interaction
     let mouseX = 0;
     let mouseY = 0;
 
@@ -91,26 +84,23 @@ function ThreeHeroGlobe() {
 
     container.addEventListener("mousemove", handleMouseMove);
 
-    // 8. Animation Loop
     let animationFrameId;
-    let clock = new THREE.Clock();
+    const clock = new THREE.Clock();
 
     const animate = () => {
       const time = clock.getElapsedTime();
 
-      // Rotation animations
-      outerMesh.rotation.y = time * 0.15;
-      outerMesh.rotation.x = time * 0.1;
+      outerMesh.rotation.y = time * 0.14;
+      outerMesh.rotation.x = time * 0.08;
 
-      innerMesh.rotation.y = -time * 0.25;
-      innerMesh.rotation.z = time * 0.15;
+      innerMesh.rotation.y = -time * 0.22;
+      innerMesh.rotation.z = time * 0.12;
 
-      ringGroup.rotation.y = time * 0.2;
-      ringGroup.rotation.x = Math.sin(time * 0.5) * 0.2;
+      ringGroup.rotation.y = time * 0.18;
+      ringGroup.rotation.x = Math.sin(time * 0.45) * 0.18;
 
-      // Mouse parallax tilt
-      scene.rotation.y += (mouseX * 0.5 - scene.rotation.y) * 0.05;
-      scene.rotation.x += (-mouseY * 0.5 - scene.rotation.x) * 0.05;
+      scene.rotation.y += (mouseX * 0.45 - scene.rotation.y) * 0.05;
+      scene.rotation.x += (-mouseY * 0.45 - scene.rotation.x) * 0.05;
 
       renderer.render(scene, camera);
       animationFrameId = requestAnimationFrame(animate);
@@ -118,7 +108,6 @@ function ThreeHeroGlobe() {
 
     animate();
 
-    // 9. Resize handler
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth;
@@ -150,11 +139,8 @@ function ThreeHeroGlobe() {
   }, []);
 
   return (
-    <div className="relative w-full h-[320px] sm:h-[380px] lg:h-[420px] flex items-center justify-center">
-      {/* Outer ambient glow ring behind 3D canvas */}
-      <div className="absolute w-64 h-64 rounded-full bg-gradient-to-tr from-cyan-500/20 via-blue-500/20 to-purple-600/20 blur-3xl pointer-events-none animate-pulse-glow" />
-      
-      {/* Three.js Canvas Container */}
+    <div className="relative w-full h-[210px] sm:h-[400px] lg:h-[460px] flex items-center justify-center sm:animate-float">
+      <div className="absolute w-40 h-40 sm:w-72 sm:h-72 rounded-full bg-gradient-to-tr from-cyan-400/30 via-blue-500/20 to-fuchsia-500/25 blur-3xl pointer-events-none animate-pulse-glow" />
       <div
         ref={mountRef}
         className="w-full h-full cursor-grab active:cursor-grabbing"

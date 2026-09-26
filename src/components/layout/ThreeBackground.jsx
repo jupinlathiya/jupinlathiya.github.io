@@ -26,24 +26,22 @@ function ThreeBackground({ theme }) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.appendChild(renderer.domElement);
 
-    // 4. Create Particles & Network Nodes
-    const particleCount = 180;
+    const particleCount = 140;
     const geometry = new THREE.BufferGeometry();
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
 
     const isDark = document.documentElement.classList.contains("dark");
-    
-    // Primary Cyan & Indigo Accent Colors
-    const colorCyan = new THREE.Color(isDark ? 0x00f2fe : 0x0284c7);
-    const colorIndigo = new THREE.Color(isDark ? 0x818cf8 : 0x4f46e5);
+
+    const colorSoft = new THREE.Color(isDark ? 0x22d3ee : 0x0284c7);
+    const colorAccent = new THREE.Color(isDark ? 0xa78bfa : 0x6366f1);
 
     for (let i = 0; i < particleCount; i++) {
       positions[i * 3] = (Math.random() - 0.5) * 800;
       positions[i * 3 + 1] = (Math.random() - 0.5) * 800;
       positions[i * 3 + 2] = (Math.random() - 0.5) * 600;
 
-      const mixColor = Math.random() > 0.5 ? colorCyan : colorIndigo;
+      const mixColor = Math.random() > 0.5 ? colorSoft : colorAccent;
       colors[i * 3] = mixColor.r;
       colors[i * 3 + 1] = mixColor.g;
       colors[i * 3 + 2] = mixColor.b;
@@ -54,11 +52,10 @@ function ThreeBackground({ theme }) {
 
     // Particle Point Material
     const pMaterial = new THREE.PointsMaterial({
-      size: 3.5,
+      size: 2.6,
       vertexColors: true,
       transparent: true,
-      opacity: isDark ? 0.8 : 0.6,
-      blending: THREE.AdditiveBlending,
+      opacity: isDark ? 0.55 : 0.38,
     });
 
     const particleSystem = new THREE.Points(geometry, pMaterial);
@@ -68,8 +65,7 @@ function ThreeBackground({ theme }) {
     const lineMaterial = new THREE.LineBasicMaterial({
       vertexColors: true,
       transparent: true,
-      opacity: isDark ? 0.15 : 0.08,
-      blending: THREE.AdditiveBlending,
+      opacity: isDark ? 0.12 : 0.07,
     });
 
     const lineGeometry = new THREE.BufferGeometry();
