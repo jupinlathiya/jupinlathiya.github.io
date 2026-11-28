@@ -4,13 +4,14 @@ function ToggleTheme({ switchTheme, theme }) {
   return (
     <button
       onClick={switchTheme}
-      className="p-2.5 rounded-full btn-ghost text-slate-600 dark:text-slate-300 hover:text-cyan-500 transition-colors"
+      className="p-2 rounded-lg btn-outline text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white"
       aria-label="Toggle Dark/Light Mode"
+      title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
     >
       {theme === "dark" ? (
-        <FiSun className="text-base text-amber-300" />
+        <FiSun className="text-base text-amber-400" />
       ) : (
-        <FiMoon className="text-base" />
+        <FiMoon className="text-base text-zinc-700" />
       )}
     </button>
   );

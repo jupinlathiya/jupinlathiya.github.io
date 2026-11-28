@@ -1,10 +1,29 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { AppContext } from "../../App.jsx";
 import user_info from "../../data/user_info.js";
-import { FiMail, FiPhone, FiLinkedin, FiGithub, FiCopy, FiCheck, FiSend } from "react-icons/fi";
+import Reveal from "../ui/Reveal.jsx";
+import ThreeContactRelay from "../ui/ThreeContactRelay.jsx";
+import {
+  FiMail,
+  FiPhone,
+  FiLinkedin,
+  FiGithub,
+  FiCopy,
+  FiCheck,
+  FiSend,
+  FiArrowUpRight,
+} from "react-icons/fi";
 
 function ContactSection() {
+  const { theme } = useContext(AppContext);
   const [copiedField, setCopiedField] = useState(null);
-  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
+  const [submitted, setSubmitted] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
 
   const copyToClipboard = (text, fieldName) => {
     navigator.clipboard.writeText(text);
@@ -19,36 +38,66 @@ function ContactSection() {
       `${formData.message}\n\n— ${formData.name}\n${formData.email}`
     );
     window.location.href = `mailto:${user_info.main.email}?subject=${subject}&body=${body}`;
+    setSubmitted(true);
+    setTimeout(() => setSubmitted(false), 4000);
   };
 
   const fieldClass =
-    "w-full px-4 py-3 rounded-2xl bg-white/70 dark:bg-white/5 border border-white/70 dark:border-white/10 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-cyan-400 backdrop-blur-xl";
+    "w-full px-3.5 py-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-blue-500 dark:focus:border-blue-400 transition-colors";
 
   return (
-    <section id="contact" className="py-14 md:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-8 md:mb-14 space-y-2 md:space-y-3">
-          <p className="section-kicker">Contact</p>
-          <h2 className="font-display text-[1.75rem] sm:text-5xl font-semibold text-slate-900 dark:text-white tracking-tight">
-            Get in touch
-          </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-            Open for SDE I, Full-Stack, and Microservices Engineering opportunities. Drop a line or connect directly!
-          </p>
+    <section
+      id="contact"
+      className="py-16 md:py-24 border-t border-zinc-200/70 dark:border-zinc-800/60"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-10 md:mb-12">
+          <Reveal className="lg:col-span-7 space-y-4">
+            <p className="section-label">06 / Contact</p>
+            <h2 className="font-display text-2xl sm:text-4xl font-bold text-zinc-950 dark:text-white tracking-tight">
+              Let&apos;s connect
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl">
+              Open to SDE I, Backend Microservices, and Full-Stack Engineering opportunities. Reach out directly or send a message below.
+            </p>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                {user_info.main.availability}
+              </span>
+              <span className="tech-tag">{user_info.main.location}</span>
+            </div>
+          </Reveal>
+
+          <Reveal className="lg:col-span-5 relative" delay={100}>
+            <div className="relative flex flex-col items-center">
+              <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg pro-card shadow-sm absolute top-0 right-0 z-20 animate-float-slow">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="font-mono text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
+                  You &lt;-&gt; Jupin · Fast Reply
+                </span>
+              </div>
+
+              <ThreeContactRelay theme={theme} />
+            </div>
+          </Reveal>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-          <div className="lg:col-span-5 space-y-3 sm:space-y-4">
-            <div className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl surface-card flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="p-2.5 sm:p-3 rounded-2xl bg-cyan-500/10 text-cyan-400 shrink-0">
-                  <FiMail className="text-lg" />
+          <Reveal className="lg:col-span-5 space-y-3" delay={60}>
+            {/* Email Card */}
+            <div className="p-4 sm:p-5 rounded-xl pro-card pro-card-interactive flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-10 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/60 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
+                  <FiMail className="text-base" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs text-slate-500 dark:text-slate-400">Email</div>
+                  <div className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                    Email
+                  </div>
                   <a
                     href={`mailto:${user_info.main.email}`}
-                    className="text-sm font-medium text-slate-900 dark:text-white hover:text-cyan-500 transition-colors break-all"
+                    className="text-sm font-medium text-zinc-900 dark:text-zinc-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors break-all"
                   >
                     {user_info.main.email}
                   </a>
@@ -57,23 +106,31 @@ function ContactSection() {
 
               <button
                 onClick={() => copyToClipboard(user_info.main.email, "email")}
-                className="p-2 rounded-xl text-slate-400 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors"
+                className="p-2 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors shrink-0"
                 title="Copy Email"
+                aria-label="Copy Email"
               >
-                {copiedField === "email" ? <FiCheck className="text-emerald-500" /> : <FiCopy />}
+                {copiedField === "email" ? (
+                  <FiCheck className="text-emerald-500" />
+                ) : (
+                  <FiCopy />
+                )}
               </button>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl surface-card flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="p-2.5 sm:p-3 rounded-2xl bg-violet-500/10 text-violet-400 shrink-0">
-                  <FiPhone className="text-lg" />
+            {/* Phone Card */}
+            <div className="p-4 sm:p-5 rounded-xl pro-card pro-card-interactive flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-10 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/60 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
+                  <FiPhone className="text-base" />
                 </div>
                 <div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">Phone</div>
+                  <div className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                    Phone
+                  </div>
                   <a
                     href={`tel:${user_info.main.phone}`}
-                    className="text-sm font-medium text-slate-900 dark:text-white hover:text-cyan-500 transition-colors"
+                    className="text-sm font-medium text-zinc-900 dark:text-zinc-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                   >
                     {user_info.main.phone}
                   </a>
@@ -82,66 +139,88 @@ function ContactSection() {
 
               <button
                 onClick={() => copyToClipboard(user_info.main.phone, "phone")}
-                className="p-2 rounded-xl text-slate-400 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors"
+                className="p-2 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors shrink-0"
                 title="Copy Phone"
+                aria-label="Copy Phone"
               >
-                {copiedField === "phone" ? <FiCheck className="text-emerald-500" /> : <FiCopy />}
+                {copiedField === "phone" ? (
+                  <FiCheck className="text-emerald-500" />
+                ) : (
+                  <FiCopy />
+                )}
               </button>
             </div>
 
+            {/* LinkedIn Card */}
             <a
               href={user_info.main.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl surface-card flex items-center gap-3"
+              className="p-4 sm:p-5 rounded-xl pro-card pro-card-interactive flex items-center justify-between gap-3 group"
             >
-              <div className="p-2.5 sm:p-3 rounded-2xl bg-blue-500/10 text-blue-400 shrink-0">
-                <FiLinkedin className="text-lg" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-xs text-slate-500 dark:text-slate-400">LinkedIn</div>
-                <div className="text-sm font-medium text-slate-900 dark:text-white truncate">
-                  linkedin.com/in/jupin-lathiya/
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-10 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/60 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
+                  <FiLinkedin className="text-base" />
+                </div>
+                <div className="min-w-0">
+                  <div className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                    LinkedIn
+                  </div>
+                  <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
+                    linkedin.com/in/jupin-lathiya
+                  </div>
                 </div>
               </div>
+              <FiArrowUpRight className="text-zinc-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 transition-all" />
             </a>
 
+            {/* GitHub Card */}
             <a
               href={user_info.main.github}
               target="_blank"
               rel="noreferrer"
-              className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl surface-card flex items-center gap-3"
+              className="p-4 sm:p-5 rounded-xl pro-card pro-card-interactive flex items-center justify-between gap-3 group"
             >
-              <div className="p-2.5 sm:p-3 rounded-2xl bg-slate-500/10 text-slate-300 shrink-0">
-                <FiGithub className="text-lg" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-xs text-slate-500 dark:text-slate-400">GitHub</div>
-                <div className="text-sm font-medium text-slate-900 dark:text-white truncate">
-                  github.com/jupinlathiya
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-10 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/60 flex items-center justify-center text-zinc-800 dark:text-zinc-200 shrink-0">
+                  <FiGithub className="text-base" />
+                </div>
+                <div className="min-w-0">
+                  <div className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                    GitHub
+                  </div>
+                  <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
+                    github.com/jupinlathiya
+                  </div>
                 </div>
               </div>
+              <FiArrowUpRight className="text-zinc-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 transition-all" />
             </a>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-7">
+          <Reveal className="lg:col-span-7" delay={140}>
             <form
               onSubmit={handleSubmit}
-              className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl surface-card space-y-4"
+              className="p-6 sm:p-8 rounded-2xl pro-card space-y-4"
             >
-              <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white mb-2">
-                Send a message
-              </h3>
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-zinc-100 dark:border-zinc-800">
+                <h3 className="font-display text-base font-bold text-zinc-950 dark:text-white">
+                  Send a direct message
+                </h3>
+                <span className="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
+                  Opens default mail client
+                </span>
+              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">
+                  <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
                     Your name
                   </label>
                   <input
                     type="text"
                     required
-                    placeholder="John Doe"
+                    placeholder="Alex Morgan"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className={fieldClass}
@@ -149,13 +228,13 @@ function ContactSection() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">
+                  <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
                     Your email
                   </label>
                   <input
                     type="email"
                     required
-                    placeholder="john@example.com"
+                    placeholder="alex@company.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className={fieldClass}
@@ -164,13 +243,13 @@ function ContactSection() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">
+                <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
                   Subject
                 </label>
                 <input
                   type="text"
                   required
-                  placeholder="Opportunity / Collaboration Inquiry"
+                  placeholder="Role Opportunity / Engineering Collaboration"
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                   className={fieldClass}
@@ -178,13 +257,13 @@ function ContactSection() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">
+                <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
                   Message
                 </label>
                 <textarea
                   rows="4"
                   required
-                  placeholder="Write your message here..."
+                  placeholder="Share details about your team, role, or project..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   className={`${fieldClass} resize-none`}
@@ -193,13 +272,13 @@ function ContactSection() {
 
               <button
                 type="submit"
-                className="btn-primary w-full py-3 rounded-full text-sm font-semibold flex items-center justify-center gap-2"
+                className="btn-solid w-full py-2.5 rounded-lg text-sm font-medium flex items-center justify-center gap-2"
               >
                 <FiSend className="text-sm" />
-                <span>Open email</span>
+                <span>{submitted ? "Mail client opened" : "Compose email"}</span>
               </button>
             </form>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

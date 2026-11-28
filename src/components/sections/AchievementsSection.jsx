@@ -1,88 +1,111 @@
 import user_info from "../../data/user_info.js";
-import { FiAward, FiCode, FiStar, FiExternalLink } from "react-icons/fi";
+import Reveal from "../ui/Reveal.jsx";
+import { handleSpotlightMove } from "../../utils/spotlight.js";
+import { FiAward, FiCode, FiStar, FiExternalLink, FiArrowUpRight } from "react-icons/fi";
 
 function AchievementsSection() {
   const getAchievementIcon = (icon) => {
     switch (icon) {
       case "trophy":
-        return <FiAward className="text-amber-400 text-2xl" />;
+        return <FiAward className="text-amber-600 dark:text-amber-400 text-lg" />;
       case "code":
-        return <FiCode className="text-cyan-400 text-2xl" />;
+        return <FiCode className="text-blue-600 dark:text-blue-400 text-lg" />;
       default:
-        return <FiStar className="text-violet-400 text-2xl" />;
+        return <FiStar className="text-indigo-600 dark:text-indigo-400 text-lg" />;
     }
   };
 
   return (
-    <section id="achievements" className="py-14 md:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-8 md:mb-14 space-y-2 md:space-y-3">
-          <p className="section-kicker">Achievements</p>
-          <h2 className="font-display text-[1.75rem] sm:text-5xl font-semibold text-slate-900 dark:text-white tracking-tight">
-            Recognition
+    <section
+      id="achievements"
+      className="py-16 md:py-24 border-t border-zinc-200/70 dark:border-zinc-800/60"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="max-w-2xl mb-10 md:mb-12 space-y-3">
+          <p className="section-label">05 / Recognition</p>
+          <h2 className="font-display text-2xl sm:text-4xl font-bold text-zinc-950 dark:text-white tracking-tight">
+            Competitive programming &amp; awards
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-            Demonstrated algorithmic speed, structured data structure mastery, and contest rankings.
+          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Verified algorithmic problem solving, data structure fluency, and contest rankings.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {user_info.achievements.map((item, idx) => (
-            <div
-              key={idx}
-              className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl surface-card flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <div className="p-3 rounded-2xl bg-slate-100/80 dark:bg-white/5">
-                    {getAchievementIcon(item.icon)}
+            <Reveal key={idx} delay={idx * 80}>
+              <div
+                onMouseMove={handleSpotlightMove}
+                className="group h-full p-5 sm:p-6 rounded-xl pro-card pro-card-interactive spotlight-card flex flex-col justify-between gap-4"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <div className="w-9 h-9 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/60 flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
+                      {getAchievementIcon(item.icon)}
+                    </div>
+                    <span className="tech-tag">{item.badge}</span>
                   </div>
-                  <span className="chip">
-                    {item.badge}
-                  </span>
+
+                  <h3 className="font-display text-base font-bold text-zinc-950 dark:text-white mb-2">
+                    {item.title}
+                  </h3>
+
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    {item.description}
+                  </p>
                 </div>
 
-                <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white mb-2">
-                  {item.title}
-                </h3>
-
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  {item.description}
-                </p>
+                {item.link && (
+                  <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800/80">
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                    >
+                      <span>Verify profile</span>
+                      <FiArrowUpRight className="text-sm" />
+                    </a>
+                  </div>
+                )}
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
 
-        <div className="mt-5 sm:mt-8 p-4 sm:p-6 rounded-2xl sm:rounded-3xl surface-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div>
-            <h4 className="font-display font-semibold text-slate-900 dark:text-white">Competitive profiles</h4>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Explore solved algorithms on LeetCode &amp; CodeChef
-            </p>
-          </div>
+        <Reveal delay={180}>
+          <div className="mt-6 p-5 sm:p-6 rounded-xl pro-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <h4 className="font-display text-sm font-semibold text-zinc-950 dark:text-white">
+                Competitive Programming Profiles
+              </h4>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+                Inspect verified submissions, contest ratings, and problem-solving history.
+              </p>
+            </div>
 
-          <div className="flex items-center gap-3">
-            <a
-              href={user_info.main.leetcode}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-ghost inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-slate-700 dark:text-slate-200"
-            >
-              <span>LeetCode</span>
-              <FiExternalLink className="text-xs" />
-            </a>
-            <a
-              href={user_info.main.codechef}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-ghost inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-slate-700 dark:text-slate-200"
-            >
-              <span>CodeChef</span>
-              <FiExternalLink className="text-xs" />
-            </a>
+            <div className="flex items-center gap-2.5">
+              <a
+                href={user_info.main.leetcode}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-outline inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium"
+              >
+                <span>LeetCode</span>
+                <FiExternalLink className="text-xs" />
+              </a>
+              <a
+                href={user_info.main.codechef}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-outline inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium"
+              >
+                <span>CodeChef</span>
+                <FiExternalLink className="text-xs" />
+              </a>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

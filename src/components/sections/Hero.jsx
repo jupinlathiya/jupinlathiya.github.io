@@ -1,103 +1,227 @@
+import { useState } from "react";
 import user_info from "../../data/user_info.js";
-import { FiArrowRight, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
-import ThreeHeroGlobe from "../ui/ThreeHeroGlobe.jsx";
+import { AnimatedStatValue, Reveal } from "../ui/Reveal.jsx";
+import ThreeHeroArchitecture from "../ui/ThreeHeroArchitecture.jsx";
+import {
+  FiArrowRight,
+  FiGithub,
+  FiLinkedin,
+  FiMail,
+  FiMapPin,
+  FiCode,
+  FiMove,
+} from "react-icons/fi";
 
-function Hero() {
+const FLOW_MODES = [
+  {
+    id: "sync",
+    label: "Microservices",
+    topBadge: "API Gateway -> Services",
+    bottomBadge: "PostgreSQL · Redis · -35% Latency",
+    dotColor: "bg-blue-500",
+  },
+  {
+    id: "async",
+    label: "Event Bus",
+    topBadge: "Event Emit -> BullMQ",
+    bottomBadge: "Workers · Email / SMS / Retry",
+    dotColor: "bg-amber-500",
+  },
+  {
+    id: "e2e",
+    label: "Product E2E",
+    topBadge: "Specs -> Build -> QA",
+    bottomBadge: "Docker CI/CD -> Live Telemetry",
+    dotColor: "bg-violet-500",
+  },
+];
+
+function Hero({ theme }) {
+  const [flowMode, setFlowMode] = useState("sync");
+  const activeMode = FLOW_MODES.find((m) => m.id === flowMode) || FLOW_MODES[0];
+
   return (
-    <section id="hero" className="relative pt-24 pb-12 md:pt-40 md:pb-28 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-          <div className="lg:col-span-7 flex flex-col items-start gap-4 md:gap-7">
-            <div className="inline-flex items-center gap-2 rounded-full px-2.5 py-1 md:px-3.5 md:py-1.5 bg-white/60 dark:bg-white/5 border border-cyan-400/30 shadow-sm shadow-cyan-500/10 backdrop-blur-xl">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-              </span>
-              <span className="text-[11px] md:text-xs font-medium text-slate-600 dark:text-slate-300">
+    <section id="hero" className="relative pt-28 pb-16 md:pt-36 md:pb-20 overflow-hidden">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left Column: Staggered Editorial Intro */}
+          <div className="lg:col-span-7 flex flex-col items-start gap-6">
+            <div
+              className="animate-fade-slide-up inline-flex flex-wrap items-center gap-2.5 rounded-full px-3 py-1 bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 shadow-sm"
+              style={{ animationDelay: "40ms" }}
+            >
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                </span>
                 {user_info.main.availability}
               </span>
+              <span className="text-zinc-300 dark:text-zinc-700">|</span>
+              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                <FiMapPin className="text-[11px]" />
+                {user_info.main.location}
+              </span>
             </div>
 
-            <div className="space-y-2 md:space-y-4">
-              <p className="section-kicker">Software engineer</p>
-              <h1 className="font-display text-[2.05rem] leading-[1.05] sm:text-6xl lg:text-7xl font-bold tracking-tight sm:leading-[0.95] text-slate-900 dark:text-white">
-                <span className="block text-lg sm:text-3xl font-serif italic font-normal text-slate-500 dark:text-slate-400 mb-1.5 sm:mb-3">
-                  Hello, I&apos;m
-                </span>
-                <span className="gradient-text-ai">{user_info.main.name}</span>
+            <div
+              className="animate-fade-slide-up space-y-3"
+              style={{ animationDelay: "120ms" }}
+            >
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.08] text-zinc-950 dark:text-white">
+                {user_info.main.name}
               </h1>
-              <h2 className="text-[15px] sm:text-xl font-medium text-slate-600 dark:text-slate-300 max-w-xl">
-                {user_info.main.role}
-              </h2>
+              <p className="text-lg sm:text-xl font-medium text-zinc-700 dark:text-zinc-300">
+                {user_info.main.role}{" "}
+                <span className="text-zinc-400 dark:text-zinc-600 font-normal">
+                  · Cloud-Native &amp; Full-Stack
+                </span>
+              </p>
             </div>
 
-            <p className="text-sm sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
+            <p
+              className="animate-fade-slide-up text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl"
+              style={{ animationDelay: "200ms" }}
+            >
               {user_info.main.description}
             </p>
 
-            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1 w-full sm:w-auto">
+            <div
+              className="animate-fade-slide-up flex flex-wrap items-center gap-3 pt-1 w-full sm:w-auto"
+              style={{ animationDelay: "280ms" }}
+            >
               <a
                 href="#projects"
-                className="btn-primary inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-sm font-semibold"
+                className="btn-solid group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium"
               >
                 <span>Explore work</span>
-                <FiArrowRight className="text-sm" />
+                <FiArrowRight className="text-sm group-hover:translate-x-0.5 transition-transform" />
               </a>
 
               <a
                 href="#contact"
-                className="btn-ghost inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-sm font-semibold text-slate-800 dark:text-slate-100 hover:border-cyan-400/40 transition-colors"
+                className="btn-outline inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium"
               >
-                <FiMail className="text-sm text-cyan-500" />
+                <FiMail className="text-sm text-blue-600 dark:text-blue-400" />
                 <span>Get in touch</span>
               </a>
 
-              <div className="flex items-center justify-center sm:justify-start gap-2 pt-0.5 sm:pl-1">
+              <div className="flex items-center gap-1.5 sm:pl-2">
                 <a
                   href={user_info.main.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-2.5 sm:p-3 rounded-full btn-ghost text-slate-600 dark:text-slate-300 hover:text-cyan-400 transition-colors"
+                  className="p-2.5 rounded-lg btn-outline text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white"
                   aria-label="GitHub Profile"
+                  title="GitHub"
                 >
-                  <FiGithub className="text-lg" />
+                  <FiGithub className="text-base" />
                 </a>
                 <a
                   href={user_info.main.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-2.5 sm:p-3 rounded-full btn-ghost text-slate-600 dark:text-slate-300 hover:text-cyan-400 transition-colors"
+                  className="p-2.5 rounded-lg btn-outline text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400"
                   aria-label="LinkedIn Profile"
+                  title="LinkedIn"
                 >
-                  <FiLinkedin className="text-lg" />
+                  <FiLinkedin className="text-base" />
+                </a>
+                <a
+                  href={user_info.main.leetcode}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="p-2.5 rounded-lg btn-outline text-zinc-600 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400"
+                  aria-label="LeetCode Profile"
+                  title="LeetCode"
+                >
+                  <FiCode className="text-base" />
                 </a>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-5 flex justify-center">
-            <ThreeHeroGlobe />
+          {/* Right Column: Interactive 3D Microservices & Product E2E Stack */}
+          <div
+            className="lg:col-span-5 relative animate-fade-slide-up"
+            style={{ animationDelay: "180ms" }}
+          >
+            <div className="relative flex flex-col items-center">
+              {/* Floating tier label - top right */}
+              <div
+                className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg pro-card shadow-sm absolute top-1 right-0 z-20 animate-float-slow"
+                style={{ animationDelay: "0s" }}
+              >
+                <span className={`w-2 h-2 rounded-full ${activeMode.dotColor}`} />
+                <span className="font-mono text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
+                  {activeMode.topBadge}
+                </span>
+              </div>
+
+              {/* Floating tier label - bottom left */}
+              <div
+                className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg pro-card shadow-sm absolute bottom-10 -left-2 z-20 animate-float-slow"
+                style={{ animationDelay: "-3s" }}
+              >
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span className="font-mono text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
+                  {activeMode.bottomBadge}
+                </span>
+              </div>
+
+              <ThreeHeroArchitecture theme={theme} flowMode={flowMode} />
+
+              {/* Interactive Flow Mode Switcher */}
+              <div className="flex flex-wrap items-center justify-center gap-2 -mt-2">
+                <div className="inline-flex items-center p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                  {FLOW_MODES.map((mode) => (
+                    <button
+                      key={mode.id}
+                      type="button"
+                      onClick={() => setFlowMode(mode.id)}
+                      className={`px-2.5 py-1 rounded-md font-mono text-[11px] font-medium transition-colors ${
+                        flowMode === mode.id
+                          ? "bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-sm"
+                          : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+                      }`}
+                    >
+                      {mode.label}
+                    </button>
+                  ))}
+                </div>
+
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
+                  <FiMove className="text-xs" />
+                  <span>Orbit</span>
+                </span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 w-full mt-8 md:mt-16">
-          {user_info.stats.map((stat, idx) => (
-            <div
-              key={idx}
-              className="surface-card rounded-xl sm:rounded-2xl p-3.5 sm:p-5"
-            >
-              <div className="font-display text-xl sm:text-3xl font-bold gradient-text-ai tracking-tight">
-                {stat.value}
+        {/* Metrics Strip with count-up animation */}
+        <Reveal delay={160}>
+          <div className="mt-12 md:mt-16 pro-card rounded-2xl overflow-hidden grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-zinc-200 dark:divide-zinc-800">
+            {user_info.stats.map((stat, idx) => (
+              <div
+                key={idx}
+                className={`p-5 sm:p-6 hover:bg-zinc-50/70 dark:hover:bg-zinc-900/40 transition-colors ${
+                  idx % 2 === 1 ? "border-l lg:border-l-0 border-zinc-200 dark:border-zinc-800" : ""
+                }`}
+              >
+                <div className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                  <AnimatedStatValue value={stat.value} />
+                </div>
+                <div className="mt-1 text-xs sm:text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                  {stat.label}
+                </div>
+                <div className="mt-0.5 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                  {stat.sub}
+                </div>
               </div>
-              <div className="mt-1 sm:mt-2 text-[12px] sm:text-sm font-semibold text-slate-800 dark:text-slate-100 leading-snug">
-                {stat.label}
-              </div>
-              <div className="mt-0.5 text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug">
-                {stat.sub}
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

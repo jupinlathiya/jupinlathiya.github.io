@@ -6,144 +6,94 @@ function ThreeBackground({ theme }) {
 
   useEffect(() => {
     const container = mountRef.current;
-    if (!container) return;
+    if (!container) return undefined;
 
-    // 1. Scene setup
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     const scene = new THREE.Scene();
-    
-    // 2. Camera setup
     const camera = new THREE.PerspectiveCamera(
-      60,
+      55,
       window.innerWidth / window.innerHeight,
       1,
       1000
     );
-    camera.position.z = 400;
+    camera.position.z = 420;
 
-    // 3. Renderer setup
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     container.appendChild(renderer.domElement);
 
-    const particleCount = 140;
+    const particleCount = 110;
     const geometry = new THREE.BufferGeometry();
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
 
-    const isDark = document.documentElement.classList.contains("dark");
-
-    const colorSoft = new THREE.Color(isDark ? 0x22d3ee : 0x0284c7);
-    const colorAccent = new THREE.Color(isDark ? 0xa78bfa : 0x6366f1);
+    const isDark = theme === "dark";
+    const colorPrimary = new THREE.Color(isDark ? 0x3b82f6 : 0x2563eb);
+    const colorMuted = new THREE.Color(isDark ? 0x52525b : 0x94a3b8);
 
     for (let i = 0; i < particleCount; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 800;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 800;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 600;
+      positions[i * 3] = (Math.random() - 0.5) * 900;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 700;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 500;
 
-      const mixColor = Math.random() > 0.5 ? colorSoft : colorAccent;
-      colors[i * 3] = mixColor.r;
-      colors[i * 3 + 1] = mixColor.g;
-      colors[i * 3 + 2] = mixColor.b;
+      const mix = Math.random() > 0.65 ? colorPrimary : colorMuted;
+      colors[i * 3] = mix.r;
+      colors[i * 3 + 1] = mix.g;
+      colors[i * 3 + 2] = mix.b;
     }
 
     geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
-    // Particle Point Material
-    const pMaterial = new THREE.PointsMaterial({
-      size: 2.6,
+    const material = new THREE.PointsMaterial({
+      size: 2.2,
       vertexColors: true,
       transparent: true,
-      opacity: isDark ? 0.55 : 0.38,
+      opacity: isDark ? 0.42 : 0.28,
     });
 
-    const particleSystem = new THREE.Points(geometry, pMaterial);
-    scene.add(particleSystem);
+    const points = new THREE.Points(geometry, material);
+    scene.add(points);
 
-    // 5. Lines linking nearby particles (Constellation Mesh)
-    const lineMaterial = new THREE.LineBasicMaterial({
-      vertexColors: true,
-      transparent: true,
-      opacity: isDark ? 0.12 : 0.07,
-    });
-
-    const lineGeometry = new THREE.BufferGeometry();
-    const lineSystem = new THREE.LineSegments(lineGeometry, lineMaterial);
-    scene.add(lineSystem);
-
-    // 6. Mouse Interaction Tracking
     let mouseX = 0;
     let mouseY = 0;
     let targetX = 0;
     let targetY = 0;
 
     const handleMouseMove = (event) => {
-      mouseX = (event.clientX - window.innerWidth / 2) * 0.2;
-      mouseY = (event.clientY - window.innerHeight / 2) * 0.2;
+      mouseX = (event.clientX - window.innerWidth / 2) * 0.08;
+      mouseY = (event.clientY - window.innerHeight / 2) * 0.08;
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
-
-    // 7. Handle Resize
     const handleResize = () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
     };
 
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
     window.addEventListener("resize", handleResize);
 
-    // 8. Animation Loop
     let animationFrameId;
-    let clock = new THREE.Clock();
+    const clock = new THREE.Clock();
 
     const animate = () => {
-      const elapsedTime = clock.getElapsedTime();
+      const elapsed = clock.getElapsedTime();
+      const speed = prefersReduced ? 0.1 : 1;
 
-      // Smooth camera motion following mouse
-      targetX += (mouseX - targetX) * 0.05;
-      targetY += (mouseY - targetY) * 0.05;
+      targetX += (mouseX - targetX) * 0.04;
+      targetY += (mouseY - targetY) * 0.04;
 
       camera.position.x = targetX;
-      camera.position.y = -targetY;
-      camera.lookAt(scene.position);
+      camera.position.y = -targetY - window.scrollY * 0.03;
+      camera.lookAt(0, -window.scrollY * 0.03, 0);
 
-      // Rotate particle constellation slowly
-      particleSystem.rotation.y = elapsedTime * 0.03;
-      particleSystem.rotation.x = elapsedTime * 0.02;
-
-      // Recompute network connecting lines dynamically
-      const linePositions = [];
-      const lineColors = [];
-      const posArr = particleSystem.geometry.attributes.position.array;
-      const maxDistance = 110;
-
-      for (let i = 0; i < particleCount; i++) {
-        for (let j = i + 1; j < particleCount; j++) {
-          const dx = posArr[i * 3] - posArr[j * 3];
-          const dy = posArr[i * 3 + 1] - posArr[j * 3 + 1];
-          const dz = posArr[i * 3 + 2] - posArr[j * 3 + 2];
-          const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-
-          if (dist < maxDistance) {
-            linePositions.push(posArr[i * 3], posArr[i * 3 + 1], posArr[i * 3 + 2]);
-            linePositions.push(posArr[j * 3], posArr[j * 3 + 1], posArr[j * 3 + 2]);
-
-            lineColors.push(colors[i * 3], colors[i * 3 + 1], colors[i * 3 + 2]);
-            lineColors.push(colors[j * 3], colors[j * 3 + 1], colors[j * 3 + 2]);
-          }
-        }
-      }
-
-      lineGeometry.setAttribute(
-        "position",
-        new THREE.Float32BufferAttribute(linePositions, 3)
-      );
-      lineGeometry.setAttribute(
-        "color",
-        new THREE.Float32BufferAttribute(lineColors, 3)
-      );
+      points.rotation.y = elapsed * 0.015 * speed;
+      points.rotation.x = elapsed * 0.008 * speed;
 
       renderer.render(scene, camera);
       animationFrameId = requestAnimationFrame(animate);
@@ -151,20 +101,17 @@ function ThreeBackground({ theme }) {
 
     animate();
 
-    // Cleanup
     return () => {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("resize", handleResize);
 
-      if (container && renderer.domElement) {
+      if (container && renderer.domElement && container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }
 
       geometry.dispose();
-      pMaterial.dispose();
-      lineGeometry.dispose();
-      lineMaterial.dispose();
+      material.dispose();
       renderer.dispose();
     };
   }, [theme]);
@@ -172,6 +119,7 @@ function ThreeBackground({ theme }) {
   return (
     <div
       ref={mountRef}
+      aria-hidden="true"
       className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
     />
   );

@@ -1,5 +1,6 @@
 import user_info from "../../data/user_info.js";
-import { FaArrowUp, FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa6";
+import { FiArrowUp, FiGithub, FiLinkedin, FiMail, FiCode } from "react-icons/fi";
+import { SiCodechef } from "react-icons/si";
 
 function Footer() {
   const scrollToTop = () => {
@@ -9,57 +10,78 @@ function Footer() {
     });
   };
 
+  const quickLinks = [
+    { name: "About", href: "#about" },
+    { name: "Experience", href: "#experience" },
+    { name: "Work", href: "#projects" },
+    { name: "Skills", href: "#skills" },
+    { name: "Contact", href: "#contact" },
+  ];
+
+  const socialItems = [
+    { label: "GitHub", href: user_info.socials.github, icon: <FiGithub className="text-base" />, external: true },
+    { label: "LinkedIn", href: user_info.socials.linkedin, icon: <FiLinkedin className="text-base" />, external: true },
+    { label: "LeetCode", href: user_info.socials.leetcode, icon: <FiCode className="text-base" />, external: true },
+    { label: "CodeChef", href: user_info.socials.codechef, icon: <SiCodechef className="text-base" />, external: true },
+    { label: "Email", href: user_info.socials.email, icon: <FiMail className="text-base" />, external: false },
+  ];
+
   return (
-    <footer className="relative z-10 border-t border-white/40 dark:border-white/10 pt-8 md:pt-12 mt-4 md:mt-8 pb-[calc(1.25rem+env(safe-area-inset-bottom))] md:pb-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4 md:gap-6 pb-6 md:pb-8 border-b border-white/40 dark:border-white/10 text-center md:text-left">
+    <footer className="relative z-10 border-t border-zinc-200 dark:border-zinc-800/80 bg-[#fafafa] dark:bg-[#09090b] pt-10 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-zinc-200 dark:border-zinc-800/80">
           <div>
-            <h3 className="font-display font-semibold text-slate-900 dark:text-white tracking-tight">
-              Jupin Lathiya
-            </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Software Development Engineer (SDE I)
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-zinc-900 dark:bg-zinc-100 text-zinc-50 dark:text-zinc-950 font-mono text-[11px] font-semibold">
+                JL
+              </span>
+              <h3 className="font-display font-semibold text-sm text-zinc-900 dark:text-zinc-100 tracking-tight">
+                {user_info.main.name}
+              </h3>
+            </div>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-2">
+              {user_info.main.role} · {user_info.main.location}
             </p>
           </div>
 
+          <nav className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {quickLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                className="text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+              >
+                {link.name}
+              </a>
+            ))}
+          </nav>
+
           <div className="flex items-center gap-2">
-            <a
-              href={user_info.socials.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub Profile"
-              className="w-10 h-10 rounded-full btn-ghost flex items-center justify-center text-slate-500 dark:text-slate-300 hover:text-cyan-400 transition-colors"
-            >
-              <FaGithub className="text-base" />
-            </a>
-            <a
-              href={user_info.socials.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn Profile"
-              className="w-10 h-10 rounded-full btn-ghost flex items-center justify-center text-slate-500 dark:text-slate-300 hover:text-cyan-400 transition-colors"
-            >
-              <FaLinkedin className="text-base" />
-            </a>
-            <a
-              href={user_info.socials.email}
-              aria-label="Send Email"
-              className="w-10 h-10 rounded-full btn-ghost flex items-center justify-center text-slate-500 dark:text-slate-300 hover:text-cyan-400 transition-colors"
-            >
-              <FaEnvelope className="text-base" />
-            </a>
+            {socialItems.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noreferrer" : undefined}
+                aria-label={item.label}
+                title={item.label}
+                className="w-9 h-9 rounded-lg btn-outline flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400"
+              >
+                {item.icon}
+              </a>
+            ))}
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-6 text-xs text-slate-500 dark:text-slate-400">
-          <p>{user_info.footer}</p>
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-6 text-xs text-zinc-500 dark:text-zinc-500">
+          <p className="font-mono text-[11px]">{user_info.footer}</p>
 
           <button
             onClick={scrollToTop}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full btn-ghost hover:text-cyan-400 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg btn-outline text-xs font-medium text-zinc-600 dark:text-zinc-300"
           >
             <span>Back to top</span>
-            <FaArrowUp className="text-xs" />
+            <FiArrowUp className="text-xs" />
           </button>
         </div>
       </div>

@@ -1,25 +1,44 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { AppContext } from "../../App.jsx";
 import user_info from "../../data/user_info.js";
 import ProjectCard from "../ui/ProjectCard.jsx";
 import ProjectModal from "../ui/ProjectModal.jsx";
-import { FiSearch, FiLayers } from "react-icons/fi";
+import ThreeProductPipeline from "../ui/ThreeProductPipeline.jsx";
+import Reveal from "../ui/Reveal.jsx";
+import { FiSearch, FiLayers, FiMove } from "react-icons/fi";
+
+const PIPELINE_STAGES = [
+  { id: 0, short: "Specs", detail: "01 · System Requirements & RBAC" },
+  { id: 1, short: "Design", detail: "02 · PostgreSQL & API Contracts" },
+  { id: 2, short: "Services", detail: "03 · NestJS + BullMQ + React/Vue" },
+  { id: 3, short: "QA / CI", detail: "04 · Jest · JMeter · Docker CI/CD" },
+  { id: 4, short: "Scale", detail: "05 · Socket.io & -35% Latency" },
+];
 
 function ProjectsSection() {
+  const { theme } = useContext(AppContext);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeModalProject, setActiveModalProject] = useState(null);
+  const [pipelineStage, setPipelineStage] = useState(0);
+  const [autoCycle, setAutoCycle] = useState(true);
 
   const categories = ["All", "Full-Stack", "AI & Real-Time Systems", "Frontend Application"];
+
+  const getCategoryCount = (cat) => {
+    if (cat === "All") return user_info.projects.length;
+    return user_info.projects.filter((p) => p.category === cat).length;
+  };
 
   const filteredProjects = user_info.projects.filter((project) => {
     const matchesCategory =
       selectedCategory === "All" || project.category === selectedCategory;
+    const query = searchQuery.trim().toLowerCase();
     const matchesSearch =
-      project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      project.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      project.technologies.some((tech) =>
-        tech.toLowerCase().includes(searchQuery.toLowerCase())
-      );
+      !query ||
+      project.title.toLowerCase().includes(query) ||
+      project.description.toLowerCase().includes(query) ||
+      project.technologies.some((tech) => tech.toLowerCase().includes(query));
     return matchesCategory && matchesSearch;
   });
 
@@ -28,82 +47,158 @@ function ProjectsSection() {
   const gridProjects = isDefaultView ? filteredProjects.slice(2) : filteredProjects;
 
   return (
-    <section id="projects" className="py-14 md:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 mb-8 md:mb-12">
-          <div className="space-y-2 md:space-y-3">
-            <p className="section-kicker">Work</p>
-            <h2 className="font-display text-[1.75rem] sm:text-5xl font-semibold text-slate-900 dark:text-white tracking-tight">
-              Selected projects
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed">
-              Microservices architectures, event-driven notification pipelines, healthcare integration layers, and AI test monitoring tools.
-            </p>
-          </div>
+    <section
+      id="projects"
+      className="py-16 md:py-24 border-t border-zinc-200/70 dark:border-zinc-800/60"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-10">
+          {/* Left: Title, Search & Filters */}
+          <Reveal className="lg:col-span-7 space-y-5">
+            <div className="space-y-3">
+              <p className="section-label">03 / Selected Work</p>
+              <h2 className="font-display text-2xl sm:text-4xl font-bold text-zinc-950 dark:text-white tracking-tight">
+                Systems &amp; Applications
+              </h2>
+              <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed">
+                Production cloud ERP platforms, event-driven microservices, healthcare integrations, and full-stack web applications built end-to-end.
+              </p>
+            </div>
 
-          <div className="relative w-full md:w-72">
-            <FiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm" />
-            <input
-              type="text"
-              placeholder="Search projects or tech..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 sm:py-3 rounded-2xl bg-white/70 dark:bg-white/5 border border-white/70 dark:border-white/10 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-cyan-400 backdrop-blur-xl"
-            />
-          </div>
-        </div>
+            <div className="relative w-full sm:max-w-xs">
+              <FiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-sm" />
+              <input
+                type="text"
+                placeholder="Filter by name or tech..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-9 pr-4 py-2.5 rounded-lg bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-blue-500 dark:focus:border-blue-400 transition-colors"
+              />
+            </div>
 
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-4 mb-6 md:mb-10 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
-          {categories.map((category) => (
-            <button
-              key={category}
-              onClick={() => setSelectedCategory(category)}
-              className={`px-4 py-2 rounded-full text-xs font-semibold transition-all shrink-0 ${
-                selectedCategory === category
-                  ? "btn-primary"
-                  : "btn-ghost text-slate-600 dark:text-slate-300"
-              }`}
-            >
-              {category}
-            </button>
-          ))}
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
+              {categories.map((category) => {
+                const isSelected = selectedCategory === category;
+                return (
+                  <button
+                    key={category}
+                    onClick={() => setSelectedCategory(category)}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 shrink-0 ${
+                      isSelected
+                        ? "btn-solid"
+                        : "btn-outline text-zinc-600 dark:text-zinc-300"
+                    }`}
+                  >
+                    <span>{category}</span>
+                    <span
+                      className={`font-mono text-[10px] ${
+                        isSelected
+                          ? "text-zinc-300 dark:text-zinc-600"
+                          : "text-zinc-400 dark:text-zinc-500"
+                      }`}
+                    >
+                      {getCategoryCount(category)}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </Reveal>
+
+          {/* Right: 3D Start-to-End Product Creation Pipeline */}
+          <Reveal className="lg:col-span-5 relative" delay={100}>
+            <div className="relative flex flex-col items-center">
+              <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg pro-card shadow-sm absolute top-1 right-0 z-20 animate-float-slow">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="font-mono text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
+                  {PIPELINE_STAGES[pipelineStage].detail}
+                </span>
+              </div>
+
+              <ThreeProductPipeline
+                theme={theme}
+                activeStage={pipelineStage}
+                autoCycle={autoCycle}
+                onStageChange={setPipelineStage}
+              />
+
+              <div className="flex flex-wrap items-center justify-center gap-2 -mt-2">
+                <div className="inline-flex items-center p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                  {PIPELINE_STAGES.map((stage) => (
+                    <button
+                      key={stage.id}
+                      type="button"
+                      onClick={() => {
+                        setAutoCycle(false);
+                        setPipelineStage(stage.id);
+                      }}
+                      className={`px-2 py-1 rounded-md font-mono text-[10px] font-medium transition-colors ${
+                        pipelineStage === stage.id
+                          ? "bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-sm"
+                          : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+                      }`}
+                    >
+                      {stage.short}
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setAutoCycle((prev) => !prev)}
+                  className="inline-flex items-center gap-1 font-mono text-[10px] text-zinc-400 dark:text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors"
+                  title="Toggle auto-cycle or drag 3D pipeline"
+                >
+                  <FiMove className="text-xs" />
+                  <span>{autoCycle ? "Auto" : "Paused"}</span>
+                </button>
+              </div>
+            </div>
+          </Reveal>
         </div>
 
         {filteredProjects.length > 0 ? (
-          <div className="space-y-4 sm:space-y-6">
+          <div
+            key={`${selectedCategory}-${searchQuery}`}
+            className="space-y-5 animate-fade-slide-up"
+          >
             {featuredProjects.length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-                {featuredProjects.map((project) => (
-                  <ProjectCard
-                    key={project.id}
-                    project={project}
-                    featured
-                    onSelect={(proj) => setActiveModalProject(proj)}
-                  />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {featuredProjects.map((project, idx) => (
+                  <Reveal key={project.id} delay={idx * 70}>
+                    <ProjectCard
+                      project={project}
+                      index={idx}
+                      featured
+                      onSelect={(proj) => setActiveModalProject(proj)}
+                    />
+                  </Reveal>
                 ))}
               </div>
             )}
 
             {gridProjects.length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                {gridProjects.map((project) => (
-                  <ProjectCard
-                    key={project.id}
-                    project={project}
-                    onSelect={(proj) => setActiveModalProject(proj)}
-                  />
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {gridProjects.map((project, idx) => (
+                  <Reveal key={project.id} delay={(idx % 3) * 70}>
+                    <ProjectCard
+                      project={project}
+                      index={isDefaultView ? idx + 2 : idx}
+                      onSelect={(proj) => setActiveModalProject(proj)}
+                    />
+                  </Reveal>
                 ))}
               </div>
             )}
           </div>
         ) : (
-          <div className="p-12 text-center surface-card rounded-3xl">
-            <FiLayers className="text-3xl text-cyan-400 mx-auto mb-3" />
-            <h3 className="text-base font-semibold text-slate-700 dark:text-slate-300">
-              No projects found
+          <div className="p-12 text-center pro-card rounded-2xl animate-fade-slide-up">
+            <FiLayers className="text-2xl text-zinc-400 mx-auto mb-3" />
+            <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
+              No matching projects
             </h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Try adjusting your search query or category filter.
+            <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+              Try clearing your search query or switching category filters.
             </p>
           </div>
         )}
