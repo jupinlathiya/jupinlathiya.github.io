@@ -47,18 +47,18 @@ function Hero({ theme }) {
           {/* Left Column: Staggered Editorial Intro */}
           <div className="lg:col-span-7 flex flex-col items-start gap-6">
             <div
-              className="animate-fade-slide-up inline-flex flex-wrap items-center gap-2.5 rounded-full px-3 py-1 bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 shadow-sm"
+              className="animate-fade-slide-up inline-flex flex-wrap items-center gap-2.5 rounded-full px-3 py-1 bg-white dark:bg-[#121722] border border-slate-200/90 dark:border-slate-800 shadow-sm"
               style={{ animationDelay: "40ms" }}
             >
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-300">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-200">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                 </span>
                 {user_info.main.availability}
               </span>
-              <span className="text-zinc-300 dark:text-zinc-700">|</span>
-              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+              <span className="text-slate-300 dark:text-slate-700">|</span>
+              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-500 dark:text-slate-400">
                 <FiMapPin className="text-[11px]" />
                 {user_info.main.location}
               </span>
@@ -68,19 +68,19 @@ function Hero({ theme }) {
               className="animate-fade-slide-up space-y-3"
               style={{ animationDelay: "120ms" }}
             >
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.08] text-zinc-950 dark:text-white">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.08] text-slate-950 dark:text-slate-50">
                 {user_info.main.name}
               </h1>
-              <p className="text-lg sm:text-xl font-medium text-zinc-700 dark:text-zinc-300">
+              <p className="text-lg sm:text-xl font-medium text-slate-700 dark:text-slate-200">
                 {user_info.main.role}{" "}
-                <span className="text-zinc-400 dark:text-zinc-600 font-normal">
+                <span className="text-slate-400 dark:text-slate-500 font-normal">
                   · Cloud-Native &amp; Full-Stack
                 </span>
               </p>
             </div>
 
             <p
-              className="animate-fade-slide-up text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl"
+              className="animate-fade-slide-up text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl"
               style={{ animationDelay: "200ms" }}
             >
               {user_info.main.description}
@@ -111,7 +111,7 @@ function Hero({ theme }) {
                   href={user_info.main.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-2.5 rounded-lg btn-outline text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white"
+                  className="p-2.5 rounded-lg btn-outline text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white"
                   aria-label="GitHub Profile"
                   title="GitHub"
                 >
@@ -121,7 +121,7 @@ function Hero({ theme }) {
                   href={user_info.main.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-2.5 rounded-lg btn-outline text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400"
+                  className="p-2.5 rounded-lg btn-outline text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400"
                   aria-label="LinkedIn Profile"
                   title="LinkedIn"
                 >
@@ -131,7 +131,7 @@ function Hero({ theme }) {
                   href={user_info.main.leetcode}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-2.5 rounded-lg btn-outline text-zinc-600 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400"
+                  className="p-2.5 rounded-lg btn-outline text-slate-600 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400"
                   aria-label="LeetCode Profile"
                   title="LeetCode"
                 >
@@ -153,7 +153,7 @@ function Hero({ theme }) {
                 style={{ animationDelay: "0s" }}
               >
                 <span className={`w-2 h-2 rounded-full ${activeMode.dotColor}`} />
-                <span className="font-mono text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
+                <span className="font-mono text-[11px] font-medium text-slate-700 dark:text-slate-200">
                   {activeMode.topBadge}
                 </span>
               </div>
@@ -164,7 +164,7 @@ function Hero({ theme }) {
                 style={{ animationDelay: "-3s" }}
               >
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                <span className="font-mono text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
+                <span className="font-mono text-[11px] font-medium text-slate-700 dark:text-slate-200">
                   {activeMode.bottomBadge}
                 </span>
               </div>
@@ -173,7 +173,7 @@ function Hero({ theme }) {
 
               {/* Interactive Flow Mode Switcher */}
               <div className="flex flex-wrap items-center justify-center gap-2 -mt-2">
-                <div className="inline-flex items-center p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                <div className="inline-flex items-center p-1 rounded-lg bg-white/90 dark:bg-[#121722] border border-slate-200 dark:border-slate-800 shadow-sm">
                   {FLOW_MODES.map((mode) => (
                     <button
                       key={mode.id}
@@ -181,8 +181,8 @@ function Hero({ theme }) {
                       onClick={() => setFlowMode(mode.id)}
                       className={`px-2.5 py-1 rounded-md font-mono text-[11px] font-medium transition-colors ${
                         flowMode === mode.id
-                          ? "bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-sm"
-                          : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+                          ? "bg-slate-900 dark:bg-slate-800 text-white shadow-sm"
+                          : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                       }`}
                     >
                       {mode.label}
@@ -190,7 +190,7 @@ function Hero({ theme }) {
                   ))}
                 </div>
 
-                <span className="inline-flex items-center gap-1 font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-400 dark:text-slate-500">
                   <FiMove className="text-xs" />
                   <span>Orbit</span>
                 </span>
@@ -201,21 +201,21 @@ function Hero({ theme }) {
 
         {/* Metrics Strip with count-up animation */}
         <Reveal delay={160}>
-          <div className="mt-12 md:mt-16 pro-card rounded-2xl overflow-hidden grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-zinc-200 dark:divide-zinc-800">
+          <div className="mt-12 md:mt-16 pro-card rounded-2xl overflow-hidden grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200/80 dark:divide-slate-800/80">
             {user_info.stats.map((stat, idx) => (
               <div
                 key={idx}
-                className={`p-5 sm:p-6 hover:bg-zinc-50/70 dark:hover:bg-zinc-900/40 transition-colors ${
-                  idx % 2 === 1 ? "border-l lg:border-l-0 border-zinc-200 dark:border-zinc-800" : ""
+                className={`p-5 sm:p-6 hover:bg-slate-50/80 dark:hover:bg-slate-800/30 transition-colors ${
+                  idx % 2 === 1 ? "border-l lg:border-l-0 border-slate-200/80 dark:border-slate-800/80" : ""
                 }`}
               >
-                <div className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                <div className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
                   <AnimatedStatValue value={stat.value} />
                 </div>
-                <div className="mt-1 text-xs sm:text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                <div className="mt-1 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">
                   {stat.label}
                 </div>
-                <div className="mt-0.5 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                <div className="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-400">
                   {stat.sub}
                 </div>
               </div>

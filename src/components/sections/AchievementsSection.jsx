@@ -18,15 +18,15 @@ function AchievementsSection() {
   return (
     <section
       id="achievements"
-      className="py-16 md:py-24 border-t border-zinc-200/70 dark:border-zinc-800/60"
+      className="py-16 md:py-24 border-t border-slate-200/80 dark:border-slate-800/70"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl mb-10 md:mb-12 space-y-3">
           <p className="section-label">05 / Recognition</p>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-zinc-950 dark:text-white tracking-tight">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold text-slate-950 dark:text-white tracking-tight">
             Competitive programming &amp; awards
           </h2>
-          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
             Verified algorithmic problem solving, data structure fluency, and contest rankings.
           </p>
         </Reveal>
@@ -40,23 +40,23 @@ function AchievementsSection() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className="w-9 h-9 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/60 flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
+                    <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
                       {getAchievementIcon(item.icon)}
                     </div>
                     <span className="tech-tag">{item.badge}</span>
                   </div>
 
-                  <h3 className="font-display text-base font-bold text-zinc-950 dark:text-white mb-2">
+                  <h3 className="font-display text-base font-bold text-slate-950 dark:text-white mb-2">
                     {item.title}
                   </h3>
 
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
 
                 {item.link && (
-                  <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800/80">
+                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80">
                     <a
                       href={item.link}
                       target="_blank"
@@ -76,10 +76,10 @@ function AchievementsSection() {
         <Reveal delay={180}>
           <div className="mt-6 p-5 sm:p-6 rounded-xl pro-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <h4 className="font-display text-sm font-semibold text-zinc-950 dark:text-white">
+              <h4 className="font-display text-sm font-semibold text-slate-950 dark:text-white">
                 Competitive Programming Profiles
               </h4>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 Inspect verified submissions, contest ratings, and problem-solving history.
               </p>
             </div>

@@ -49,7 +49,7 @@ function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="py-16 md:py-24 border-t border-zinc-200/70 dark:border-zinc-800/60"
+      className="py-16 md:py-24 border-t border-slate-200/80 dark:border-slate-800/70"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-10">
@@ -57,22 +57,22 @@ function ProjectsSection() {
           <Reveal className="lg:col-span-7 space-y-5">
             <div className="space-y-3">
               <p className="section-label">03 / Selected Work</p>
-              <h2 className="font-display text-2xl sm:text-4xl font-bold text-zinc-950 dark:text-white tracking-tight">
+              <h2 className="font-display text-2xl sm:text-4xl font-bold text-slate-950 dark:text-white tracking-tight">
                 Systems &amp; Applications
               </h2>
-              <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed">
                 Production cloud ERP platforms, event-driven microservices, healthcare integrations, and full-stack web applications built end-to-end.
               </p>
             </div>
 
             <div className="relative w-full sm:max-w-xs">
-              <FiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-sm" />
+              <FiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm" />
               <input
                 type="text"
                 placeholder="Filter by name or tech..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2.5 rounded-lg bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-blue-500 dark:focus:border-blue-400 transition-colors"
+                className="w-full pl-9 pr-4 py-2.5 rounded-lg bg-white dark:bg-[#121722] border border-slate-200/90 dark:border-slate-800 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 dark:focus:border-blue-400 transition-colors shadow-sm"
               />
             </div>
 
@@ -86,15 +86,15 @@ function ProjectsSection() {
                     className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 shrink-0 ${
                       isSelected
                         ? "btn-solid"
-                        : "btn-outline text-zinc-600 dark:text-zinc-300"
+                        : "btn-outline text-slate-600 dark:text-slate-300"
                     }`}
                   >
                     <span>{category}</span>
                     <span
                       className={`font-mono text-[10px] ${
                         isSelected
-                          ? "text-zinc-300 dark:text-zinc-600"
-                          : "text-zinc-400 dark:text-zinc-500"
+                          ? "text-slate-300 dark:text-slate-600"
+                          : "text-slate-400 dark:text-slate-500"
                       }`}
                     >
                       {getCategoryCount(category)}
@@ -110,7 +110,7 @@ function ProjectsSection() {
             <div className="relative flex flex-col items-center">
               <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg pro-card shadow-sm absolute top-1 right-0 z-20 animate-float-slow">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="font-mono text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
+                <span className="font-mono text-[11px] font-medium text-slate-700 dark:text-slate-200">
                   {PIPELINE_STAGES[pipelineStage].detail}
                 </span>
               </div>
@@ -123,7 +123,7 @@ function ProjectsSection() {
               />
 
               <div className="flex flex-wrap items-center justify-center gap-2 -mt-2">
-                <div className="inline-flex items-center p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                <div className="inline-flex items-center p-1 rounded-lg bg-white/90 dark:bg-[#121722] border border-slate-200 dark:border-slate-800 shadow-sm">
                   {PIPELINE_STAGES.map((stage) => (
                     <button
                       key={stage.id}
@@ -134,8 +134,8 @@ function ProjectsSection() {
                       }}
                       className={`px-2 py-1 rounded-md font-mono text-[10px] font-medium transition-colors ${
                         pipelineStage === stage.id
-                          ? "bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-sm"
-                          : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+                          ? "bg-slate-900 dark:bg-slate-800 text-white shadow-sm"
+                          : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                       }`}
                     >
                       {stage.short}
@@ -146,7 +146,7 @@ function ProjectsSection() {
                 <button
                   type="button"
                   onClick={() => setAutoCycle((prev) => !prev)}
-                  className="inline-flex items-center gap-1 font-mono text-[10px] text-zinc-400 dark:text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors"
+                  className="inline-flex items-center gap-1 font-mono text-[10px] text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors"
                   title="Toggle auto-cycle or drag 3D pipeline"
                 >
                   <FiMove className="text-xs" />
@@ -193,11 +193,11 @@ function ProjectsSection() {
           </div>
         ) : (
           <div className="p-12 text-center pro-card rounded-2xl animate-fade-slide-up">
-            <FiLayers className="text-2xl text-zinc-400 mx-auto mb-3" />
-            <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
+            <FiLayers className="text-2xl text-slate-400 mx-auto mb-3" />
+            <h3 className="text-base font-semibold text-slate-800 dark:text-slate-200">
               No matching projects
             </h3>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
               Try clearing your search query or switching category filters.
             </p>
           </div>

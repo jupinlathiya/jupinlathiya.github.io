@@ -48,27 +48,27 @@ function Navbar({ switchTheme, theme }) {
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 pt-[env(safe-area-inset-top)] ${
         scrolled
-          ? "bg-[#fafafa]/85 dark:bg-[#09090b]/85 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/80 py-3"
+          ? "bg-[#f1f5f9]/85 dark:bg-[#0b0e14]/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 py-3"
           : "bg-transparent py-4 md:py-5"
       }`}
     >
       {/* Top Scroll Reading Progress Bar */}
       <div
         aria-hidden="true"
-        className="absolute top-0 left-0 h-[2px] bg-blue-600 dark:bg-blue-500 transition-[width] duration-100 ease-out"
+        className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-blue-600 via-indigo-500 to-emerald-500 transition-[width] duration-100 ease-out"
         style={{ width: `${scrollProgress}%` }}
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         <a href="#hero" className="flex items-center gap-2.5 group min-w-0">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-900 dark:bg-zinc-100 text-zinc-50 dark:text-zinc-950 font-mono text-xs font-semibold tracking-tight group-hover:bg-blue-600 dark:group-hover:bg-blue-500 dark:group-hover:text-white group-hover:scale-105 transition-all duration-200">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-900 dark:bg-slate-100 text-slate-50 dark:text-slate-950 font-mono text-xs font-semibold tracking-tight group-hover:bg-blue-600 dark:group-hover:bg-blue-500 dark:group-hover:text-white group-hover:scale-105 transition-all duration-200">
             JL
           </span>
           <div className="flex items-baseline gap-2 truncate">
-            <span className="font-display font-semibold text-sm text-zinc-900 dark:text-zinc-100 tracking-tight">
+            <span className="font-display font-semibold text-sm text-slate-900 dark:text-slate-100 tracking-tight">
               {user_info.main.name}
             </span>
-            <span className="hidden sm:inline-block font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
+            <span className="hidden sm:inline-block font-mono text-[11px] text-slate-500 dark:text-slate-400">
               / SDE I
             </span>
           </div>
@@ -83,8 +83,8 @@ function Navbar({ switchTheme, theme }) {
                 href={link.href}
                 className={`px-3 py-1.5 rounded-md text-[13px] font-medium transition-all duration-200 ${
                   isActive
-                    ? "text-zinc-950 dark:text-white bg-zinc-200/70 dark:bg-zinc-800/80"
-                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900"
+                    ? "text-slate-950 dark:text-white bg-white/90 dark:bg-slate-800/80 shadow-sm"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-slate-100 hover:bg-white/60 dark:hover:bg-slate-800/40"
                 }`}
               >
                 {link.name}
@@ -110,7 +110,7 @@ function Navbar({ switchTheme, theme }) {
           <ToggleTheme switchTheme={switchTheme} theme={theme} />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-lg btn-outline text-zinc-700 dark:text-zinc-300"
+            className="p-2 rounded-lg btn-outline text-slate-700 dark:text-slate-300"
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? <HiX className="text-xl" /> : <HiMenu className="text-xl" />}
@@ -119,7 +119,7 @@ function Navbar({ switchTheme, theme }) {
       </div>
 
       {mobileMenuOpen && (
-        <div className="lg:hidden animate-fade-slide-up bg-[#fafafa]/95 dark:bg-[#09090b]/95 backdrop-blur-lg border-b border-zinc-200 dark:border-zinc-800 px-4 pt-2 pb-4 space-y-1 mt-2">
+        <div className="lg:hidden animate-fade-slide-up bg-[#f1f5f9]/95 dark:bg-[#0b0e14]/95 backdrop-blur-lg border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-1 mt-2">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
             return (
@@ -129,8 +129,8 @@ function Navbar({ switchTheme, theme }) {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                   isActive
-                    ? "bg-zinc-200/70 dark:bg-zinc-800 text-zinc-950 dark:text-white"
-                    : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900"
+                    ? "bg-white dark:bg-slate-800 text-slate-950 dark:text-white"
+                    : "text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800/50"
                 }`}
               >
                 {link.name}

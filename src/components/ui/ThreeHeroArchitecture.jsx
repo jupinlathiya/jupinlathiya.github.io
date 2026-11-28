@@ -43,8 +43,8 @@ function ThreeHeroArchitecture({ theme, flowMode = "sync" }) {
     const accentEmerald = isDark ? 0x10b981 : 0x059669;
     const accentAmber = isDark ? 0xf59e0b : 0xd97706;
     const accentViolet = isDark ? 0x8b5cf6 : 0x6366f1;
-    const borderHex = isDark ? 0x3f3f46 : 0xcbd5e1;
-    const plateHex = isDark ? 0x18181b : 0xffffff;
+    const borderHex = isDark ? 0x475569 : 0xcbd5e1;
+    const plateHex = isDark ? 0x121722 : 0xffffff;
 
     // Master isometric rig
     const rig = new THREE.Group();

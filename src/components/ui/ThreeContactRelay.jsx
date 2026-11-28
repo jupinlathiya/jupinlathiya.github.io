@@ -34,9 +34,9 @@ function ThreeContactRelay({ theme }) {
     const accentBlue = isDark ? 0x3b82f6 : 0x2563eb;
     const accentLightBlue = isDark ? 0x60a5fa : 0x3b82f6;
     const accentEmerald = isDark ? 0x10b981 : 0x059669;
-    const borderHex = isDark ? 0x3f3f46 : 0xcbd5e1;
-    const plateHex = isDark ? 0x18181b : 0xffffff;
-    const lineTintHex = isDark ? 0xe4e4e7 : 0x18181b;
+    const borderHex = isDark ? 0x475569 : 0xcbd5e1;
+    const plateHex = isDark ? 0x121722 : 0xffffff;
+    const lineTintHex = isDark ? 0xe2e8f0 : 0x0f172a;
 
     const disposables = [];
     const track = (obj) => {

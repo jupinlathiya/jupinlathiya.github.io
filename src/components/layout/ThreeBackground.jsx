@@ -33,7 +33,7 @@ function ThreeBackground({ theme }) {
 
     const isDark = theme === "dark";
     const colorPrimary = new THREE.Color(isDark ? 0x3b82f6 : 0x2563eb);
-    const colorMuted = new THREE.Color(isDark ? 0x52525b : 0x94a3b8);
+    const colorMuted = new THREE.Color(isDark ? 0x475569 : 0x94a3b8);
 
     for (let i = 0; i < particleCount; i++) {
       positions[i * 3] = (Math.random() - 0.5) * 900;

@@ -43,21 +43,21 @@ function ContactSection() {
   };
 
   const fieldClass =
-    "w-full px-3.5 py-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-blue-500 dark:focus:border-blue-400 transition-colors";
+    "w-full px-3.5 py-2.5 rounded-lg bg-slate-50 dark:bg-[#0b0e14]/70 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 dark:focus:border-blue-400 transition-colors";
 
   return (
     <section
       id="contact"
-      className="py-16 md:py-24 border-t border-zinc-200/70 dark:border-zinc-800/60"
+      className="py-16 md:py-24 border-t border-slate-200/80 dark:border-slate-800/70"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-10 md:mb-12">
           <Reveal className="lg:col-span-7 space-y-4">
             <p className="section-label">06 / Contact</p>
-            <h2 className="font-display text-2xl sm:text-4xl font-bold text-zinc-950 dark:text-white tracking-tight">
+            <h2 className="font-display text-2xl sm:text-4xl font-bold text-slate-950 dark:text-white tracking-tight">
               Let&apos;s connect
             </h2>
-            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl">
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
               Open to SDE I, Backend Microservices, and Full-Stack Engineering opportunities. Reach out directly or send a message below.
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -73,7 +73,7 @@ function ContactSection() {
             <div className="relative flex flex-col items-center">
               <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg pro-card shadow-sm absolute top-0 right-0 z-20 animate-float-slow">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="font-mono text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
+                <span className="font-mono text-[11px] font-medium text-slate-700 dark:text-slate-200">
                   You &lt;-&gt; Jupin · Fast Reply
                 </span>
               </div>
@@ -88,16 +88,16 @@ function ContactSection() {
             {/* Email Card */}
             <div className="p-4 sm:p-5 rounded-xl pro-card pro-card-interactive flex items-center justify-between gap-3">
               <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-10 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/60 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
                   <FiMail className="text-base" />
                 </div>
                 <div className="min-w-0">
-                  <div className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                  <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
                     Email
                   </div>
                   <a
                     href={`mailto:${user_info.main.email}`}
-                    className="text-sm font-medium text-zinc-900 dark:text-zinc-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors break-all"
+                    className="text-sm font-medium text-slate-900 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors break-all"
                   >
                     {user_info.main.email}
                   </a>
@@ -106,7 +106,7 @@ function ContactSection() {
 
               <button
                 onClick={() => copyToClipboard(user_info.main.email, "email")}
-                className="p-2 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors shrink-0"
+                className="p-2 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0"
                 title="Copy Email"
                 aria-label="Copy Email"
               >
@@ -121,16 +121,16 @@ function ContactSection() {
             {/* Phone Card */}
             <div className="p-4 sm:p-5 rounded-xl pro-card pro-card-interactive flex items-center justify-between gap-3">
               <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-10 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/60 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
                   <FiPhone className="text-base" />
                 </div>
                 <div>
-                  <div className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                  <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
                     Phone
                   </div>
                   <a
                     href={`tel:${user_info.main.phone}`}
-                    className="text-sm font-medium text-zinc-900 dark:text-zinc-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                    className="text-sm font-medium text-slate-900 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                   >
                     {user_info.main.phone}
                   </a>
@@ -139,7 +139,7 @@ function ContactSection() {
 
               <button
                 onClick={() => copyToClipboard(user_info.main.phone, "phone")}
-                className="p-2 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors shrink-0"
+                className="p-2 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0"
                 title="Copy Phone"
                 aria-label="Copy Phone"
               >
@@ -159,19 +159,19 @@ function ContactSection() {
               className="p-4 sm:p-5 rounded-xl pro-card pro-card-interactive flex items-center justify-between gap-3 group"
             >
               <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-10 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/60 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
                   <FiLinkedin className="text-base" />
                 </div>
                 <div className="min-w-0">
-                  <div className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                  <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
                     LinkedIn
                   </div>
-                  <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
+                  <div className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
                     linkedin.com/in/jupin-lathiya
                   </div>
                 </div>
               </div>
-              <FiArrowUpRight className="text-zinc-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 transition-all" />
+              <FiArrowUpRight className="text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 transition-all" />
             </a>
 
             {/* GitHub Card */}
@@ -182,19 +182,19 @@ function ContactSection() {
               className="p-4 sm:p-5 rounded-xl pro-card pro-card-interactive flex items-center justify-between gap-3 group"
             >
               <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-10 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/60 flex items-center justify-center text-zinc-800 dark:text-zinc-200 shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 flex items-center justify-center text-slate-800 dark:text-slate-200 shrink-0">
                   <FiGithub className="text-base" />
                 </div>
                 <div className="min-w-0">
-                  <div className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                  <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
                     GitHub
                   </div>
-                  <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
+                  <div className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
                     github.com/jupinlathiya
                   </div>
                 </div>
               </div>
-              <FiArrowUpRight className="text-zinc-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 transition-all" />
+              <FiArrowUpRight className="text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 transition-all" />
             </a>
           </Reveal>
 
@@ -203,18 +203,18 @@ function ContactSection() {
               onSubmit={handleSubmit}
               className="p-6 sm:p-8 rounded-2xl pro-card space-y-4"
             >
-              <div className="flex items-center justify-between gap-2 pb-3 border-b border-zinc-100 dark:border-zinc-800">
-                <h3 className="font-display text-base font-bold text-zinc-950 dark:text-white">
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                <h3 className="font-display text-base font-bold text-slate-950 dark:text-white">
                   Send a direct message
                 </h3>
-                <span className="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
+                <span className="font-mono text-[11px] text-slate-400 dark:text-slate-500">
                   Opens default mail client
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                     Your name
                   </label>
                   <input
@@ -228,7 +228,7 @@ function ContactSection() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                     Your email
                   </label>
                   <input
@@ -243,7 +243,7 @@ function ContactSection() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                   Subject
                 </label>
                 <input
@@ -257,7 +257,7 @@ function ContactSection() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                   Message
                 </label>
                 <textarea

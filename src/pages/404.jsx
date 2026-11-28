@@ -5,7 +5,7 @@ function NotFound() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-[#fafafa] dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 flex items-center justify-center px-6">
+    <div className="min-h-screen bg-[#f1f5f9] dark:bg-[#0b0e14] text-slate-900 dark:text-slate-100 flex items-center justify-center px-6">
       <div className="max-w-md w-full pro-card rounded-2xl p-8 text-center space-y-5">
         <p className="font-mono text-xs uppercase tracking-widest text-blue-600 dark:text-blue-400">
           Error 404
@@ -13,7 +13,7 @@ function NotFound() {
         <h1 className="font-display text-3xl font-bold tracking-tight">
           Page not found
         </h1>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+        <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
           The requested route does not exist or has been moved.
         </p>
         <div className="pt-2">
