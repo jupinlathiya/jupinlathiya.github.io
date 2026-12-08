@@ -327,6 +327,17 @@ const skillCategories = [
     ],
   },
   {
+    name:        "AI & LLM Integration",
+    description: "Practical AI Workflows, Streaming UIs & Retrieval",
+    skills: [
+      { name: "LLM API Integration (OpenAI / Gemini)",   level: 82, category: "AI" },
+      { name: "Prompt Engineering & Structured Outputs", level: 84, category: "AI" },
+      { name: "Streaming AI Interfaces (SSE / WebSockets)", level: 85, category: "AI" },
+      { name: "Function / Tool Calling",                 level: 78, category: "AI" },
+      { name: "RAG Fundamentals & Embeddings",           level: 76, category: "AI" },
+    ],
+  },
+  {
     name:        "Data & Databases",
     description: "Databases, BaaS, Caching & Task Queues",
     skills: [
@@ -342,7 +353,7 @@ const skillCategories = [
   },
   {
     name:        "DevOps & Engineering",
-    description: "Containers, Version Control, CI/CD & Bundlers",
+    description: "Containers, Version Control, CI/CD, Agile & Bundlers",
     skills: [
       { name: "Docker",                level: 85, category: "DevOps" },
       { name: "CI/CD Pipelines",       level: 82, category: "DevOps" },
@@ -353,6 +364,7 @@ const skillCategories = [
       { name: "Vite",                  level: 92, category: "Tools"  },
       { name: "Webpack",               level: 88, category: "Tools"  },
       { name: "Babel",                 level: 88, category: "Tools"  },
+      { name: "Jira",                  level: 90, category: "Tools"  },
     ],
   },
   {
@@ -364,13 +376,6 @@ const skillCategories = [
       { name: "React Testing Library", level: 86, category: "Quality" },
       { name: "Apache JMeter",         level: 85, category: "Quality" },
       { name: "Postman",               level: 90, category: "Quality" },
-    ],
-  },
-  {
-    name:        "Project & Development Tools",
-    description: "Agile Workflow & Task Management",
-    skills: [
-      { name: "Jira",                  level: 90, category: "Tools" },
     ],
   },
 ];

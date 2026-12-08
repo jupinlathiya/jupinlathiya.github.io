@@ -10,6 +10,8 @@ const STACK_ITEMS = [
   "Next.js",
   "Docker",
   "Socket.io",
+  "LLM APIs",
+  "RAG",
   "Microservices",
   "Event-Driven",
   "MongoDB",
