@@ -98,8 +98,8 @@ const projects = [
     highlights: [
       "Architected modular backend microservices using NestJS and PostgreSQL to handle " +
         "multi-tenant financial transactions, inventory synchronization, and automated enterprise workflows.",
-      "Built dynamic, responsive user interface portals using Vue.js for real-time reporting " +
-        "dashboards and administrative controls.",
+      "Built dynamic, responsive user interface portals using Vue.js for an end-to-end claim panel module, " +
+        "real-time reporting dashboards, and administrative controls.",
       "Led end-to-end system requirement gathering and feature design specifications, translating " +
         "complex accounting requirements into scalable database models and clean API contracts.",
     ],
@@ -289,6 +289,7 @@ const skillCategories = [
       { name: "TypeScript",                  level: 92, category: "Core" },
       { name: "Node.js",                     level: 90, category: "Core" },
       { name: "NestJS",                      level: 88, category: "Core" },
+      { name: "FastAPI",                     level: 82, category: "Core" },
       { name: "LoopBack.js",                 level: 86, category: "Core" },
       { name: "Python",                      level: 85, category: "Core" },
       { name: "C++",                         level: 82, category: "Core" },
@@ -306,7 +307,7 @@ const skillCategories = [
       { name: "Vue.js",               level: 88, category: "Frontend" },
       { name: "HTML5 & CSS3",         level: 95, category: "Frontend" },
       { name: "Tailwind CSS",         level: 95, category: "Frontend" },
-      { name: "Redux & Redux Toolkit",level: 92, category: "Frontend" },
+      { name: "Redux, Redux Toolkit & RTK Query", level: 92, category: "Frontend" },
       { name: "shadcn/ui",            level: 90, category: "Frontend" },
       { name: "Ant Design",           level: 90, category: "Frontend" },
       { name: "Material UI",          level: 90, category: "Frontend" },
@@ -402,8 +403,9 @@ const experience = [
         "Vue.js for responsive frontend portals.",
       "Engineered end-to-end feature requirements into scalable TypeScript models, PostgreSQL " +
         "database architecture, and automated accounting workflows.",
+      "Built data migrator tools using Python and FastAPI.",
     ],
-    technologies: ["NestJS", "Vue.js", "TypeScript", "PostgreSQL", "Cloud ERP", "Feature Requirement Engineering"],
+    technologies: ["NestJS", "Vue.js", "TypeScript", "PostgreSQL", "Python", "FastAPI", "Cloud ERP", "Feature Requirement Engineering"],
   },
   {
     position:  "SDE I",
