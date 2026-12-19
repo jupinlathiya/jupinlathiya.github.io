@@ -320,8 +320,10 @@ const skillCategories = [
     name:        "System Architecture",
     description: "Distributed Systems & Scalable Design",
     skills: [
+      { name: "System Design (HLD & LLD)",    level: 88, category: "Architecture" },
       { name: "Microservices",                level: 90, category: "Architecture" },
       { name: "Event-Driven Design",          level: 88, category: "Architecture" },
+      { name: "Multi-Tenant Architecture",    level: 88, category: "Architecture" },
       { name: "WebSockets (Socket.io)",       level: 92, category: "Architecture" },
       { name: "Cloud ERP Systems",            level: 92, category: "Architecture" },
       { name: "Feature Requirement Analysis", level: 90, category: "Architecture" },
@@ -333,7 +335,7 @@ const skillCategories = [
     skills: [
       { name: "LLM API Integration (OpenAI / Gemini)",   level: 82, category: "AI" },
       { name: "Prompt Engineering & Structured Outputs", level: 84, category: "AI" },
-      { name: "Streaming AI Interfaces (SSE / WebSockets)", level: 85, category: "AI" },
+      { name: "Streaming AI Interfaces (SSE)",              level: 85, category: "AI" },
       { name: "Function / Tool Calling",                 level: 78, category: "AI" },
       { name: "RAG Fundamentals & Embeddings",           level: 76, category: "AI" },
     ],
@@ -401,11 +403,11 @@ const experience = [
     highlights: [
       "Building core cloud ERP software features utilizing NestJS for backend microservices and " +
         "Vue.js for responsive frontend portals.",
-      "Engineered end-to-end feature requirements into scalable TypeScript models, PostgreSQL " +
-        "database architecture, and automated accounting workflows.",
+      "Owned system design (HLD/LLD) and feature engineering, translating requirements into scalable " +
+        "TypeScript models, PostgreSQL schemas, and automated accounting workflows.",
       "Built data migrator tools using Python and FastAPI.",
     ],
-    technologies: ["NestJS", "Vue.js", "TypeScript", "PostgreSQL", "Python", "FastAPI", "Cloud ERP", "Feature Requirement Engineering"],
+    technologies: ["NestJS", "Vue.js", "TypeScript", "PostgreSQL", "System Design", "Python", "FastAPI", "Cloud ERP", "Feature Requirement Engineering"],
   },
   {
     position:  "SDE I",
